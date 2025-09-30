@@ -1,0 +1,1638 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #fafed6;
+    color: #333;
+    overflow-x: hidden; /* cegah geser kiri-kanan */
+    width: 100%;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo img {
+    height: 40px;
+}
+/* Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: #4b6507;
+    font-weight: 600;
+    border-bottom: 2px solid #4b6507;
+}
+
+/* Action group (flags + button) */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Button style */
+.btn-nav {
+    background: #4b6507;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.btn-nav:hover {
+    background: #3b5005;
+}
+
+/* Mobile menu button */
+.menu-toggle {
+    display: none;
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    padding: 15px 20px;
+}
+.mobile-menu a {
+    padding: 10px 0;
+    text-decoration: none;
+    color: #333;
+}
+
+/* Group di mobile */
+.actions-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+.mobile-menu .btn-mobile {
+    background: #4b6507;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+.mobile-menu.active {
+    display: flex;
+}
+
+/* Flag style (desktop) */
+/* Wrapper */
+.translate-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Tombol utama */
+.flag-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.flag-btn img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 45px; /* jarak dari flag utama */
+    left: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    min-width: 150px;
+    z-index: 999;
+}
+
+/* Item dropdown */
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+}
+
+.dropdown-menu img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+/* Show dropdown on hover */
+.translate-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Flag style (mobile) */
+.translate-flags-mobile {
+    display: flex;
+    gap: 12px;
+}
+.translate-flags-mobile img {
+    width: 36px;
+    height: 36px;
+    border-radius: 40px; /* bulat */
+    opacity: 1;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.translate-flags-mobile img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links,
+    .btn-nav,
+    .actions {
+        display: none; /* sembunyikan desktop */
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 26px;
+    }
+
+    .mobile-menu {
+        display: none;
+    }
+
+    .mobile-menu.active {
+        display: flex;
+    }
+}
+
+/* Whataspp Button */
+.whatsapp-button {
+    position: fixed; /* selalu mengambang */
+    bottom: 20px; /* jarak dari bawah */
+    right: 20px; /* jarak dari kanan */
+    width: 60px;
+    height: 60px;
+    border-radius: 60px;
+    background-color: #25d366; /* hijau WA */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000; /* pastikan di atas elemen lain */
+    opacity: 1;
+}
+
+.whatsapp-button img {
+    width: 32px;
+    height: 32px;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    width: 100%; /* full kanan-kiri */
+    height: 100vh; /* full tinggi layar */
+    overflow: hidden;
+    margin-top: 70px; /* offset navbar */
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+/* Hero Content */
+.hero-content {
+    position: absolute;
+    top: 160px;
+    left: 160px;
+    width: 560px;
+    height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 50px;
+    z-index: 2;
+    color: #fff;
+    text-align: left;
+}
+
+.hero-content h1 {
+    width: 800px;
+    height: 178px;
+    font-size: 66px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+    font-family: "Barlow", sans-serif;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 0;
+    font-family: "Barlow", sans-serif;
+}
+
+/* Book Now Button */
+/* Book Now Button */
+.btn-hero {
+    width: 140px;
+    height: 62px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #d5f636; /* warna baru */
+    color: #242424; /* teks hitam biar kontras */
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 20px 30px;
+    transition: 0.3s;
+}
+
+.btn-hero:hover {
+    background: #b5d414; /* versi lebih gelap saat hover */
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .hero-content {
+        position: absolute;
+        top: 100px; /* turun sedikit biar pas */
+        left: 80px; /* geser lebih kanan */
+        /* width: 350px; */
+        height: 329px;
+        max-width: calc(100% - 40px); /* biar nggak overflow */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 40px;
+        text-align: left;
+        opacity: 1;
+    }
+
+    .hero-content h1 {
+        width: 350px;
+        height: 123px;
+        font-family: "Barlow", sans-serif;
+        font-weight: 700;
+        font-size: 46px;
+        line-height: 90%;
+        margin: 0;
+    }
+
+    .hero-content p {
+        width: 350px;
+        height: 88px;
+        font-family: "Barlow", sans-serif;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 100%;
+        margin: 0;
+    }
+
+    .btn-hero {
+        width: 140px;
+        height: 62px;
+        padding: 20px 30px;
+        font-size: 16px;
+        border-radius: 8px;
+        background: #d5f636;
+        color: #242424;
+    }
+}
+
+/* Services Section */
+.services-section {
+    width: 100%;
+    background: #fafed6;
+    padding: 100px 50px;
+}
+
+.services-header {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto 50px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.services-text .subtitle {
+    color: #e65100;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.services-text h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.4;
+}
+
+.btn-viewall {
+    background: #4b6507;
+    color: #fff;
+    padding: 14px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    align-self: flex-end;
+}
+
+.services-cards {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    width: 426px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: transparent;
+}
+
+.service-img {
+    width: 100%;
+    height: 366px;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-img video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-img .badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border: 1px solid #fff;
+}
+
+.service-img .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    transition: 0.3s ease;
+}
+
+.service-info {
+    width: 100%;
+    background: #f3f4f6;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+.service-text h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: #242424;
+    transition: 0.3s ease;
+}
+
+.service-text p {
+    font-size: 14px;
+    color: #444;
+    margin: 0;
+    transition: 0.3s ease;
+}
+
+.btn-arrow {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #4b6507;
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    transition: 0.3s ease;
+}
+
+/* Hover efek */
+.service-card:hover {
+    background: rgba(75, 101, 7, 0.5);
+}
+
+.service-card:hover .service-img,
+.service-card:hover .service-info,
+.service-card:hover .service-text,
+.service-card:hover .btn-arrow {
+    opacity: 0.8;
+}
+
+/* Supaya judul tetap jelas saat hover */
+.service-card:hover .service-text h3 {
+    color: #4b6507;
+    opacity: 1 !important;
+}
+
+/* =================== Responsive =================== */
+@media (max-width: 1024px) {
+    .services-cards {
+        justify-content: center;
+    }
+
+    .service-card {
+        flex: 1 1 calc(50% - 20px);
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-viewall {
+        align-self: flex-end;
+    }
+
+    .service-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* Advantages */
+.advantages {
+    background-color: #d5f636;
+    padding: 80px 20px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.advantages .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.subtitle {
+    color: #ff3b00;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 60px;
+    color: #000;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0; /* biar border nempel */
+}
+
+.advantage-item {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 30px;
+    border-left: 1px solid rgba(0, 0, 0, 0.1); /* border samar */
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.advantage-item:first-child {
+    border-left: none; /* kolom pertama tanpa border kiri */
+}
+
+.advantage-item h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.advantage-item p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.advantage-item img {
+    width: 40px;
+    height: 40px;
+    margin-top: auto; /* ini kunci biar icon turun ke bawah */
+    align-self: flex-start; /* tetap rata kiri */
+}
+
+/* Testimonials */
+.testimonials {
+    position: relative;
+    height: 798px;
+    margin: 0 auto;
+    background: url("/assets/img/testimonials/bg-testtimonials.png")
+        center/cover no-repeat;
+    color: #fff;
+    text-align: left;
+    padding: 100px 40px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sobekan {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+}
+.sobekan-top {
+    top: 0;
+}
+.sobekan-bottom {
+    bottom: 0;
+}
+.sobekan img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Subtitle */
+.section-subtitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ff4800;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.testimonials-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 60px; /* dorong ke bawah */
+}
+
+/* Judul */
+.testimonials h2 {
+    font-size: 32px;
+    font-weight: 800;
+    max-width: 1000px;
+    line-height: 1.4;
+    margin-bottom: 40px;
+}
+
+/* Carousel Container */
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+}
+
+.carousel-track {
+    height: 230px;
+    display: flex;
+    gap: 30px;
+    overflow: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Navigasi Carousel */
+.carousel-controls {
+    position: absolute;
+    top: -70px; /* sejajar judul */
+    right: 0;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+.carousel-btn {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease;
+}
+.carousel-btn:hover {
+    background: #f0f0f0;
+}
+
+/* Card */
+.testimonial-card {
+    position: relative; /* penting biar logo bisa absolute di dalam card */
+    flex: 0 0 calc(25% - 20px);
+    min-width: calc(25% - 20px);
+    background: #fff;
+    color: #000;
+    border-radius: 4px;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.google-logo {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    opacity: 1;
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.testimonial-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.testimonial-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    color: #242424;
+}
+
+.testimonial-header span {
+    font-size: 12px;
+    color: #666;
+}
+
+.rating {
+    color: #ff4800;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.testimonial-card p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* Review Button */
+.review-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 24px;
+    background: #d5f636;
+    color: #000;
+    font-weight: 700;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+.review-btn:hover {
+    background: #b8d92e;
+}
+
+/* Responsive */
+/* Tablet (tetap 4 card) */
+@media (max-width: 1024px) {
+    .testimonial-card {
+        flex: 0 0 calc(25% - 20px); /* tetap 4 card */
+        min-width: calc(25% - 20px);
+    }
+
+    .carousel-controls {
+        position: relative;
+        top: auto;
+        justify-content: center;
+        margin-top: 20px;
+    }
+}
+
+/* Mobile: 1 card per row */
+@media (max-width: 767px) {
+    .testimonial-card {
+        flex: 0 0 100%;
+        min-width: 100%;
+    }
+
+    .carousel-track {
+        gap: 15px;
+    }
+
+    .testimonials {
+        padding: 40px 15px;
+    }
+
+    .testimonials-content {
+        padding-top: 20px;
+    }
+}
+
+/* Blog */
+.blog-section {
+    background-color: #f9f9d1;
+    padding: 60px 80px;
+    font-family: "Arial", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* <-- Tambahan */
+}
+
+/* Batasi lebar maksimal agar sejajar */
+/* Blog Header */
+.blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Tombol View All di bawah */
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    max-width: 1380px; /* Supaya sejajar dengan blog-cards */
+    width: 100%;
+    gap: 26px; /* Jarak antar heading dan tombol */
+}
+
+/* Blog Title Container */
+.blog-title-container {
+    flex: 1;
+    max-width: 1168px; /* Lebar heading sesuai permintaan */
+    padding-right: 20px;
+}
+
+.canyoning-tips {
+    color: #ff5e00;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Blog Title */
+.blog-title {
+    width: 1168px; /* Lebar sesuai desain */
+    height: 146px; /* Tinggi sesuai desain */
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #222;
+    margin-top: 8px;
+    opacity: 1; /* Pastikan opacity penuh */
+    display: block;
+    overflow-wrap: break-word; /* Supaya teks tidak keluar area */
+}
+
+/* View All Button */
+.view-all-container {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.view-all-btn {
+    padding: 12px 24px;
+    background-color: rgba(75, 101, 7, 1);
+    color: white;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.view-all-btn:hover {
+    opacity: 0.85;
+}
+
+/* Blog Cards Container */
+.blog-cards {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+    max-width: 1380px; /* <-- Tambahan: bikin sejajar dengan heading */
+    width: 100%;
+}
+
+/* Individual Card */
+.blog-card {
+    background-color: #799904;
+    width: 426px;
+    height: 557px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Image */
+.blog-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+/* Card Content */
+.blog-content {
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.blog-date {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 6px;
+}
+
+.blog-heading {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.blog-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #eaeaea;
+}
+
+.blog-category {
+    font-size: 13px;
+    margin-bottom: 14px;
+    opacity: 0.85;
+}
+
+/* Arrow Button */
+.blog-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #c7f30c;
+    border: none;
+    border-radius: 4px;
+    font-size: 24px;
+    color: black;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.blog-btn:hover {
+    background-color: #d8ff4d;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .blog-title {
+        font-size: 28px;
+    }
+    .blog-card {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .view-all-container {
+        margin-top: 20px;
+    }
+}
+
+/* ===========================
+   Conquer Section Wrapper
+=========================== */
+.conquer-section {
+    width: 100%; /* ✅ Full width, nempel kanan & kiri */
+    min-height: 758px;
+    background-color: #111827;
+    padding: 130px 50px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center; /* ✅ Konten selalu center */
+    gap: 50px;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   Content Area (Heading + Button)
+=========================== */
+.conquer-content {
+    width: 100%;
+    max-width: 1340px; /* ✅ Biar konten tetap rapi di tengah */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* Sub Heading */
+.conquer-subtitle {
+    color: #ff5e00;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Main Title */
+.conquer-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+/* Book Now Button */
+.book-now-btn {
+    display: inline-block;
+    background-color: #d2f943;
+    color: #000;
+    padding: 16px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background-color: #c0eb36;
+}
+
+/* ===========================
+   Statistics Section
+=========================== */
+.conquer-stats {
+    width: 100%;
+    max-width: 1340px; /* ✅ Agar tetap sejajar dengan konten utama */
+    display: flex;
+    justify-content: space-between; /* ✅ Biar jaraknya rata */
+    align-items: flex-start;
+    gap: 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+}
+
+/* Stat Item */
+.stat-item {
+    width: 173px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+/* Stat Number */
+.stat-item h3 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+/* Stat Label */
+.stat-item p {
+    font-size: 16px;
+    color: #aaa;
+    margin: 0;
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+/* Tablet View (≤ 1024px) */
+@media screen and (max-width: 1024px) {
+    .conquer-section {
+        padding: 100px 40px;
+        gap: 40px;
+    }
+
+    .conquer-title {
+        font-size: 32px;
+        max-width: 100%;
+    }
+
+    .conquer-stats {
+        gap: 60px;
+        justify-content: center;
+    }
+
+    .stat-item {
+        width: 150px;
+    }
+
+    .stat-item h3 {
+        font-size: 40px;
+    }
+}
+
+/* Mobile View (≤ 768px) */
+@media screen and (max-width: 768px) {
+    .conquer-section {
+        padding: 80px 30px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .conquer-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .conquer-title {
+        font-size: 28px;
+        line-height: 1.5;
+    }
+
+    .book-now-btn {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+
+    .conquer-stats {
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .stat-item {
+        width: 140px;
+    }
+
+    .stat-item h3 {
+        font-size: 36px;
+    }
+
+    .stat-item p {
+        font-size: 14px;
+    }
+}
+
+/* Small Mobile (≤ 480px) */
+@media screen and (max-width: 480px) {
+    .conquer-section {
+        padding: 60px 20px;
+        gap: 30px;
+    }
+
+    .conquer-title {
+        font-size: 24px;
+    }
+
+    .conquer-stats {
+        gap: 20px;
+    }
+
+    .stat-item {
+        width: 120px;
+    }
+
+    .stat-item h3 {
+        font-size: 32px;
+    }
+
+    .stat-item p {
+        font-size: 13px;
+    }
+}
+
+/* Footer Section */
+/* Footer Base */
+.footer {
+    width: 100%;
+    background: #d5f636;
+    padding: 130px 50px 50px 50px;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    max-width: 1340px;
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-about {
+    width: 344px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.footer-logo {
+    width: 62px;
+    height: 62px;
+    opacity: 1;
+}
+.footer-about p {
+    font-size: 14px;
+    margin: 16px 0;
+    line-height: 1.6;
+}
+.footer-partners span {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.partners-logos {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.partners-logos img[alt="Ready Bali"] {
+    width: 127px;
+    height: 32px;
+}
+.partners-logos img[alt="Kayak"] {
+    width: 167px;
+    height: 32px;
+}
+
+.footer-contact {
+    width: 458px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #000;
+}
+.contact-item .icon {
+    width: 40px;
+    height: 40px;
+    background: #3a3a3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.footer-links {
+    width: 117px;
+}
+.footer-links h4 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+.footer-links ul li a {
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+}
+
+.footer-legal {
+    width: 153px;
+}
+.footer-legal h4 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+.footer-legal ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-legal ul li {
+    margin-bottom: 8px;
+}
+.footer-legal ul li a {
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+}
+
+.footer-copyright {
+    max-width: 1340px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 32px auto 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid rgba(0, 0, 0, 0.2); /* hitam dengan opacity 20% */
+    font-size: 14px;
+    color: #000;
+}
+.footer-copyright .socials {
+    display: flex;
+    gap: 16px;
+}
+.footer-copyright .socials img {
+    width: 20px;
+    height: 20px;
+}
+
+/* --- Responsive --- */
+
+/* Tablet */
+@media (max-width: 1199px) {
+    .footer-content {
+        justify-content: center;
+        gap: 40px;
+    }
+    .footer-about,
+    .footer-contact,
+    .footer-links,
+    .footer-legal {
+        flex: 1 1 45%; /* jadi 2 kolom */
+        min-width: 280px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .footer {
+        padding: 40px 20px 30px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-about,
+    .footer-contact {
+        width: 100%;
+        text-align: left;
+    }
+
+    .contact-item {
+        justify-content: flex-start;
+    }
+
+    .partners-logos {
+        justify-content: flex-start;
+    }
+
+    /* Quick Way & Others sejajar horizontal */
+    .footer-links-legal {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        gap: 40px;
+    }
+
+    .footer-links,
+    .footer-legal {
+        flex: 1;
+        min-width: 140px; /* biar gak terlalu sempit */
+    }
+}
+
+/* ------FaQ Section----------- */
+.faq-section {
+    width: 1340px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 50px 0;
+    background: #fafed6;
+    gap: 50px;
+    opacity: 1;
+}
+
+.faq-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e65100;
+    margin-bottom: 30px;
+}
+
+.faq-container {
+    width: 1340px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: auto;
+}
+
+.faq-item {
+    width: 662px;
+    height: auto;
+    border: 1px solid #9ca3af;
+    padding: 30px;
+    background: #fafed6;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.faq-question {
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+    background: none;
+    border: none;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-text {
+    font-family: "Barlow", sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 26px;
+    line-height: 100%; /* atau 1 untuk jaga konsistensi */
+    letter-spacing: 0px;
+    vertical-align: middle;
+    display: inline-flex; /* supaya benar2 rata tengah sama icon */
+    align-items: center; /* sejajarkan dengan icon */
+}
+
+.faq-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    display: flex; /* flex biar gampang rata tengah */
+    justify-content: center;
+    align-items: center;
+    margin-left: 10px;
+}
+
+.faq-icon .icon {
+    position: absolute;
+    font-size: 24px;
+    line-height: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform-origin: center; /* poros animasi di tengah */
+}
+
+/* default → kanan tampil */
+.faq-icon .icon-right {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* kecil tweak biar ⌄ naik dikit (sejajar dengan ›) */
+.faq-icon .icon-down {
+    opacity: 0;
+    transform: scale(0.5) translateY(-2px);
+}
+
+/* active → kanan hilang, bawah muncul */
+.faq-item.active .faq-icon .icon-right {
+    opacity: 0;
+    transform: scale(0.5) translateY(2px);
+}
+
+.faq-item.active .faq-icon .icon-down {
+    opacity: 1;
+    transform: scale(1) translateY(-2px);
+}
+
+/* Animasi expand jawaban */
+.faq-answer {
+    max-height: 0;
+    margin-top: 12px; /* kasih jarak 12px, bisa disesuaikan */
+    padding-left: 4px; /* opsional biar konten agak menjorok */
+    color: #333; /* biar teks lebih terbaca */
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px; /* cukup besar agar muat teks */
+    opacity: 1;
+    margin-top: 12px; /* jarak muncul saat terbuka */
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .faq-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .faq-item {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 30px 20px;
+    }
+
+    .faq-header h2 {
+        font-size: 22px;
+    }
+
+    .faq-item {
+        padding: 20px;
+    }
+
+    .faq-question {
+        font-size: 16px;
+    }
+
+    .faq-answer {
+        font-size: 14px;
+    }
+
+    .faq-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 18px;
+    }
+}
+
+/* CTA Section di Service List */
+.service-cta {
+    width: 100%; /* full kanan-kiri */
+    height: 700px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    background: url("../img/service.png") center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding-left: 80px; /* jarak konten dari kiri */
+}
+
+/* Overlay gelap tipis */
+.service-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+}
+
+/* Konten */
+.service-cta-content {
+    position: relative;
+    max-width: 600px;
+    z-index: 1;
+}
+
+/* Judul */
+.service-cta-title {
+    font-family: "Juventus Fans", sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 100%;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+/* Tombol */
+.service-cta-btn {
+    width: 140px;
+    height: 62px;
+    padding: 20px 30px;
+    background: #d5f636;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.service-cta-btn:hover {
+    background: #c0e32f;
+}
